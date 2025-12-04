@@ -1,5 +1,3 @@
-// routes/personaje.routes.mjs
-
 import express from 'express';
 import { 
     getPersonajes, 

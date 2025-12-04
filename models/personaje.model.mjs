@@ -1,5 +1,3 @@
-// models/Personaje.model.mjs
-
 import mongoose from 'mongoose';
 
 const personajeSchema = new mongoose.Schema({
@@ -11,11 +9,9 @@ const personajeSchema = new mongoose.Schema({
     { 
         type: String, required: true, trim: true, enum: ['Vampiro', 'Bruja', 'Mago', 'Licántropo', 'Otro']
     }, // Filtro principal
-    // Usamos el campo "obra" (ObjectId) para mantener compatibilidad con populate('obra')
     obra: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Obra',
-        // No obligatorio: algunos documentos existentes en la colección pueden no tener obra.
         required: false
     },
     clasificacion: { type: String, enum: ['Protagonista', 'Antagonista', 'Aliado', 'Secundario'], default: 'Secundario' },

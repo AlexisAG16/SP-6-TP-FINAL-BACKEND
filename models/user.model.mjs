@@ -1,5 +1,3 @@
-// models/User.model.mjs
-
 import mongoose from 'mongoose';
 import bcrypt from 'bcryptjs';
 
@@ -10,14 +8,12 @@ const userSchema = new mongoose.Schema({
     rol: { type: String, enum: ['user', 'admin'], default: 'user' }
 }, {
     timestamps: true,
-    // Fijamos explícitamente el nombre de la colección en español para
-    // coincidir con la base de datos existente: 'usuarios'
+    
     collection: 'usuarios'
 });
 
 // Middleware para hashear la contraseña
 userSchema.pre('save', async function () {
-    // En Mongoose >=6 usamos middleware async/await y no llamamos a next()
     if (!this.isModified('password')) return;
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);

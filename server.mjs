@@ -1,11 +1,7 @@
-// server.mjs
-
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
 import connectDB from './config/db.config.mjs'; 
-
-// Importar rutas (con .mjs)
 import authRoutes from './routes/auth.routes.mjs'; 
 import personajeRoutes from './routes/personaje.routes.mjs'; 
 import obraRoutes from './routes/obra.routes.mjs'; 

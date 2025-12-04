@@ -1,5 +1,3 @@
-// middleware/auth.middleware.mjs
-
 import jwt from 'jsonwebtoken';
 import User from '../models/user.model.mjs'; 
 

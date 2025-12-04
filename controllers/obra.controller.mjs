@@ -1,11 +1,8 @@
-// src/controllers/obra.controller.mjs (MODIFICADO)
-
 import * as ObraService from '../services/obra.service.mjs';
 
 // GET /api/obras (Lista para SELECT - Público)
 export const getAllObras = async (req, res) => {
     try {
-        // 🟢 Usamos el Servicio
         const obras = await ObraService.findAllObras();
         res.status(200).json(obras); 
     } catch (error) {
@@ -17,7 +14,6 @@ export const getAllObras = async (req, res) => {
 // GET /api/obras/:id (Detalle de una Obra - Protegido/Admin)
 export const getObraById = async (req, res) => {
     try {
-        // 🟢 Usamos el Servicio
         const obra = await ObraService.findObraById(req.params.id);
         if (!obra) {
             return res.status(404).json({ message: 'Obra no encontrada.' });
@@ -33,7 +29,6 @@ export const getObraById = async (req, res) => {
 // POST /api/obras (Crear Obra - Protegido/Admin)
 export const createObra = async (req, res) => {
     try {
-        // 🟢 Validaciones movidas al middleware (validateCreateObra)
         const newObra = await ObraService.createObra(req.body);
         res.status(201).json(newObra);
     } catch (error) {
@@ -53,7 +48,6 @@ export const createObra = async (req, res) => {
 // PUT /api/obras/:id (Actualizar Obra - Protegido/Admin)
 export const updateObra = async (req, res) => {
     try {
-        // 🟢 Usamos el Servicio
         const updatedObra = await ObraService.updateObra(req.params.id, req.body);
         if (!updatedObra) {
             return res.status(404).json({ message: 'Obra no encontrada para actualizar.' });
@@ -75,7 +69,6 @@ export const updateObra = async (req, res) => {
 // DELETE /api/obras/:id (Eliminar Obra - Protegido/Admin)
 export const deleteObra = async (req, res) => {
     try {
-        // 🟢 Usamos el Servicio
         const removedObra = await ObraService.removeObra(req.params.id);
         if (!removedObra) {
             return res.status(404).json({ message: 'Obra no encontrada para eliminar.' });

@@ -1,8 +1,5 @@
-// controllers/auth.controller.mjs
-
 import * as authService from '../services/auth.service.mjs';
 
-// POST /api/auth/register
 export const registerUser = async (req, res) => {
     try {
         const { nombre, email, password, adminCode } = req.body;

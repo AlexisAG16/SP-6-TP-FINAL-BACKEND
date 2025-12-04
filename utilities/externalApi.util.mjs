@@ -1,4 +1,3 @@
-// utilities/externalApi.util.mjs
 
 import axios from 'axios';
 import dotenv from 'dotenv';

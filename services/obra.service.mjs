@@ -19,11 +19,6 @@ export const updateObra = async (id, data) => {
 };
 
 export const removeObra = async (id) => {
-    // ⚠️ Lógica de negocio crítica antes de eliminar:
-    // Aquí deberías añadir una verificación para ver si hay personajes 
-    // que aún hacen referencia a esta obra. Si los hay, deberías:
-    // 1. Desvincularlos (establecer el campo obra a null).
-    // 2. O impedir la eliminación.
     
     return ObraRepository.removeObra(id);
 };

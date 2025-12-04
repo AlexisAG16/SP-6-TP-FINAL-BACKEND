@@ -10,7 +10,6 @@ export const validateRegister = async (req, res, next) => {
 
         if (!isNonEmptyString(nombre)) return res.status(400).json({ message: 'El nombre es obligatorio.' });
         
-        // sanitize name
         const sanitizedNombre = sanitizeHtml(String(nombre).trim(), { allowedTags: [], allowedAttributes: {} });
         
         // Validar que después de sanitizar siga siendo no-vacío

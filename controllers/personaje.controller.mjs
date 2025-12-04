@@ -1,12 +1,9 @@
-// controllers/personaje.controller.mjs
-
 import * as personajeService from '../services/personaje.service.mjs';
 import mongoose from 'mongoose';
 
 // GET /api/personajes?nombre=x&tipo=y&page=z
 export const getPersonajes = async (req, res) => {
     try {
-        // req.query contiene nombre, tipo, page, limit
         const results = await personajeService.getPersonajesList(req.query);
         
         // Devolvemos la respuesta con el formato esperado por tu frontend: { personajes: [], meta: {} }

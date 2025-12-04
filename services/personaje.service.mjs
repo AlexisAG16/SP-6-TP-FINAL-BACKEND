@@ -1,11 +1,6 @@
-// services/personaje.service.mjs
-
 import * as repository from '../repository/personaje.repository.mjs';
 import { getEnrichedDescription } from '../utilities/externalApi.util.mjs';
 
-/**
- * Orquestra el listado con paginación y filtros.
- */
 export const getPersonajesList = async (queryParams) => {
     // Saneamiento y valores por defecto para paginación
     const page = parseInt(queryParams.page) || 1;
@@ -21,9 +16,6 @@ export const getPersonajesList = async (queryParams) => {
     return results;
 };
 
-/**
- * Crea un personaje, llamando a la API externa para enriquecer la descripción.
- */
 export const createNewPersonaje = async (personajeData) => {
     // 1. Usar la utilidad para enriquecer los datos
     const descripcionEnriquecida = await getEnrichedDescription(

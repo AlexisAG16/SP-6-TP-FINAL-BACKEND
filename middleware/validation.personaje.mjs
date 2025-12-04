@@ -1,7 +1,6 @@
 import mongoose from 'mongoose';
 import sanitizeHtml from 'sanitize-html';
 
-// Helpers
 const isNonEmptyString = (v) => typeof v === 'string' && v.trim().length > 0;
 const isValidYear = (y) => {
     if (y === undefined || y === null || y === '') return false;
@@ -35,30 +34,23 @@ export const validateCreatePersonaje = (req, res, next) => {
         req.body.descripcion = descripcion;
         req.body.poderes = poderes;
 
-        // Required
         if (!isNonEmptyString(nombre)) return res.status(400).json({ message: 'El nombre del personaje es obligatorio.' });
         if (!isNonEmptyString(tipo)) return res.status(400).json({ message: 'El tipo de personaje es obligatorio.' });
 
-        // obra: optional, if provided must be a valid ObjectId
         if (obra) {
             if (!mongoose.Types.ObjectId.isValid(String(obra))) {
                 return res.status(400).json({ message: 'El campo obra debe ser un ID válido.' });
             }
         }
 
-        // clasificacion: check value if provided
         if (clasificacion && !['Protagonista', 'Antagonista', 'Aliado', 'Secundario'].includes(String(clasificacion))) {
             return res.status(400).json({ message: 'Clasificación inválida para personaje.' });
         }
 
-        // imagen optional, validate format if provided
         if (imagen && !isValidImagePath(imagen)) {
             return res.status(400).json({ message: 'Imagen inválida. Debe ser una URL o una ruta local.' });
         }
 
-        // poderes may be array or comma string — allow both; no further validation here
-
-        // descripcion optional — limit length
         if (descripcion && String(descripcion).length > 5000) {
             return res.status(400).json({ message: 'Descripción demasiado larga (máx. 5000 caracteres).' });
         }
@@ -91,7 +83,6 @@ export const validateUpdatePersonaje = (req, res, next) => {
             req.body.poderes = sanitizeHtml(poderes, { allowedTags: [], allowedAttributes: {} });
         }
 
-        // If present, must be valid types
         if (nombre !== undefined && !isNonEmptyString(nombre)) return res.status(400).json({ message: 'El nombre debe ser una cadena no vacía.' });
         if (tipo !== undefined && !isNonEmptyString(tipo)) return res.status(400).json({ message: 'El tipo debe ser una cadena no vacía.' });
 

@@ -1,5 +1,3 @@
-// src/models/Obra.model.mjs
-
 import mongoose from 'mongoose';
 
 const ObraSchema = new mongoose.Schema({
@@ -11,7 +9,6 @@ const ObraSchema = new mongoose.Schema({
     },
     tipo_obra: { 
         type: String, 
-        // Enums específicos: PELICULA, LIBRO/SAGA, PELICULA/SAGA, SERIE, LIBRO/PELICULA/SAGA, PELICULA/LIBRO, OTROS
         enum: ['PELICULA', 'LIBRO/SAGA', 'PELICULA/SAGA', 'SERIE', 'LIBRO/PELICULA/SAGA', 'PELICULA/LIBRO', 'OTROS'], 
         required: true 
     },

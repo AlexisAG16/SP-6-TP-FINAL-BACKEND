@@ -1,9 +1,11 @@
 import { Router } from 'express';
-import { getAllObras, getObraById, createObra, updateObra, deleteObra } from '../controllers/obra.controller.mjs';
+import { getAllObras, getObraById, createObra, updateObra, deleteObra, cargarObrasMockApi } from '../controllers/obra.controller.mjs';
 import { protect, admin } from '../middleware/auth.middleware.mjs';
 import { validateCreateObra, validateUpdateObra } from '../middleware/validation.obra.mjs';
 
 const router = Router();
+// Ruta para cargar obras desde MockAPI (solo admins)
+router.post('/cargar-mockapi', protect, admin, cargarObrasMockApi);
 
 // Ruta pública para obtener todas las obras (el formulario la necesita)
 // GET /api/obras

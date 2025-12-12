@@ -1,3 +1,18 @@
+import { cargarObrasDesdeMockApi } from '../utilities/mockapi.loader.js';
+
+// POST /api/obras/cargar-mockapi (Carga inicial desde MockAPI)
+export const cargarObrasMockApi = async (req, res) => {
+    try {
+        const result = await cargarObrasDesdeMockApi();
+        if (result.loaded) {
+            return res.status(201).json({ message: result.message });
+        } else {
+            return res.status(200).json({ message: result.message });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Error al cargar obras desde MockAPI', error: error.message });
+    }
+};
 import * as ObraService from '../services/obra.service.mjs';
 
 // GET /api/obras (Lista para SELECT - Público)

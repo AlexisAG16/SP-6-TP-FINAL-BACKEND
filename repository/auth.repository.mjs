@@ -1,3 +1,6 @@
+export const getAllUsers = async () => {
+    return User.find({}, 'email');
+};
 import User from '../models/user.model.mjs'; 
 
 export const findUserByEmail = async (email) => {

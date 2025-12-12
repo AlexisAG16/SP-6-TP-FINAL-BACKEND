@@ -1,5 +1,6 @@
 import mongoose from 'mongoose';
 import sanitizeHtml from 'sanitize-html';
+import { findPersonajes } from '../repository/personaje.repository.mjs';
 
 const isNonEmptyString = (v) => typeof v === 'string' && v.trim().length > 0;
 const isValidYear = (y) => {
@@ -17,7 +18,7 @@ const isValidImagePath = (v) => {
     return isUrl || isLocalPath;
 };
 
-export const validateCreatePersonaje = (req, res, next) => {
+export const validateCreatePersonaje = async (req, res, next) => {
     try {
         let { nombre, tipo, obra, clasificacion, imagen, poderes, descripcion } = req.body;
 
@@ -35,12 +36,15 @@ export const validateCreatePersonaje = (req, res, next) => {
         req.body.poderes = poderes;
 
         if (!isNonEmptyString(nombre)) return res.status(400).json({ message: 'El nombre del personaje es obligatorio.' });
+        // Validar unicidad case-insensitive
+        const exists = await findPersonajes({ nombre });
+        if (exists.personajes.find(p => p.nombre.toLowerCase() === nombre.toLowerCase())) {
+            return res.status(409).json({ message: 'Ya existe un personaje con ese nombre.' });
+        }
         if (!isNonEmptyString(tipo)) return res.status(400).json({ message: 'El tipo de personaje es obligatorio.' });
-
-        if (obra) {
-            if (!mongoose.Types.ObjectId.isValid(String(obra))) {
-                return res.status(400).json({ message: 'El campo obra debe ser un ID válido.' });
-            }
+        if (!isNonEmptyString(obra)) return res.status(400).json({ message: 'La obra es obligatoria.' });
+        if (obra && !mongoose.Types.ObjectId.isValid(String(obra))) {
+            return res.status(400).json({ message: 'El campo obra debe ser un ID válido.' });
         }
 
         if (clasificacion && !['Protagonista', 'Antagonista', 'Aliado', 'Secundario'].includes(String(clasificacion))) {

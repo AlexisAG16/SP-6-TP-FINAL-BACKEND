@@ -13,17 +13,14 @@ const ObraSchema = new mongoose.Schema({
         required: true 
     },
     anio_publicacion: { 
-        type: Number, 
-        required: true 
+        type: Number
     },
     genero: { 
-        type: String, 
-        required: true 
+        type: String
     },
     imagen: { type: String, default: 'https://placehold.co/400x400/374151/ffffff?text=FANTASY' },
     sinopsis: { 
-        type: String, 
-        required: true 
+        type: String
     }
 }, { timestamps: true });
 

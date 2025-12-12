@@ -1,5 +1,5 @@
 import * as repository from '../repository/personaje.repository.mjs';
-import { getEnrichedDescription } from '../utilities/externalApi.util.mjs';
+// import eliminado: getEnrichedDescription
 
 export const getPersonajesList = async (queryParams) => {
     // Saneamiento y valores por defecto para paginación
@@ -17,20 +17,13 @@ export const getPersonajesList = async (queryParams) => {
 };
 
 export const createNewPersonaje = async (personajeData) => {
-    // 1. Usar la utilidad para enriquecer los datos
-    const descripcionEnriquecida = await getEnrichedDescription(
-        personajeData.nombre, 
-        personajeData.tipo
-    );
-    
-    // Aceptar dato legacy 'obraID' y mapear a 'obra' para mantener compatibilidad
+    // La validación de unicidad y formato se realiza en el middleware
     const dataToCreate = {
         ...personajeData,
-        descripcion: descripcionEnriquecida,
+        nombre: personajeData.nombre?.trim(),
+        descripcion: personajeData.descripcion || '',
         obra: personajeData.obra || personajeData.obraID || null
     };
-
-    // 2. Crear el personaje en la DB
     const newPersonaje = await repository.create(dataToCreate);
     return newPersonaje;
 };

@@ -35,6 +35,13 @@ export const validateRegister = async (req, res, next) => {
         // Comprobar si el email ya está en uso — esto evita intentar crear y fallar por unique index
         const exists = await authRepo.findUserByEmail(String(email).toLowerCase().trim());
         if (exists) return res.status(409).json({ message: 'El email ya está registrado.' });
+        // Validar unicidad case-insensitive
+        if (authRepo.getAllUsers) {
+            const allUsers = await authRepo.getAllUsers();
+            if (allUsers.find(u => u.email.toLowerCase() === String(email).toLowerCase().trim())) {
+                return res.status(409).json({ message: 'El email ya está registrado.' });
+            }
+        }
 
         next();
     } catch (err) {

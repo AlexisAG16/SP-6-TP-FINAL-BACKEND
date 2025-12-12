@@ -7,7 +7,8 @@ export const findAllObras = async () => {
 };
 
 export const createObra = async (data) => {
-    return ObraRepository.createObra(data);
+    // La validación de unicidad y formato se realiza en el middleware
+    return ObraRepository.createObra({ ...data, titulo: data.titulo?.trim() });
 };
 
 export const findObraById = async (id) => {

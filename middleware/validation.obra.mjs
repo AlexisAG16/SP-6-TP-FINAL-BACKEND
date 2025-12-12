@@ -8,6 +8,7 @@ const isValidYear = (y) => {
 const allowedTipos = ['PELICULA', 'LIBRO/SAGA', 'PELICULA/SAGA', 'SERIE', 'LIBRO/PELICULA/SAGA', 'PELICULA/LIBRO', 'OTROS'];
 
 import sanitizeHtml from 'sanitize-html';
+import { findAllObras } from '../repository/obra.repository.mjs';
 
 const isValidImagePath = (v) => {
     if (!v) return false;
@@ -18,7 +19,7 @@ const isValidImagePath = (v) => {
     return isUrl || isLocalPath;
 };
 
-export const validateCreateObra = (req, res, next) => {
+export const validateCreateObra = async (req, res, next) => {
     try {
         let { titulo, tipo_obra, anio_publicacion, genero, sinopsis, imagen } = req.body;
 
@@ -33,12 +34,16 @@ export const validateCreateObra = (req, res, next) => {
         req.body.sinopsis = sinopsis;
 
         if (!isNonEmptyString(titulo)) return res.status(400).json({ message: 'El título es obligatorio.' });
+        // Validar unicidad case-insensitive
+        const obras = await findAllObras();
+        if (obras.find(o => o.titulo.toLowerCase() === titulo.toLowerCase())) {
+            return res.status(409).json({ message: 'Ya existe una obra con ese título.' });
+        }
         if (!isNonEmptyString(tipo_obra)) return res.status(400).json({ message: 'El tipo de obra es obligatorio.' });
         if (!allowedTipos.includes(tipo_obra)) return res.status(400).json({ message: `El tipo de obra debe ser uno de: ${allowedTipos.join(', ')}.` });
-        if (!isValidYear(anio_publicacion)) return res.status(400).json({ message: 'Año de publicación inválido.' });
-        if (!isNonEmptyString(genero)) return res.status(400).json({ message: 'El género es obligatorio.' });
-        if (!isNonEmptyString(sinopsis)) return res.status(400).json({ message: 'La sinopsis es obligatoria.' });
-        if (String(sinopsis).length > 5000) return res.status(400).json({ message: 'La sinopsis es demasiado larga (máx. 5000 caracteres).' });
+        if (anio_publicacion && !isValidYear(anio_publicacion)) return res.status(400).json({ message: 'Año de publicación inválido.' });
+        if (genero && genero.trim() && genero.length < 2) return res.status(400).json({ message: 'El género debe tener al menos 2 caracteres.' });
+        if (sinopsis && String(sinopsis).length > 5000) return res.status(400).json({ message: 'La sinopsis es demasiado larga (máx. 5000 caracteres).' });
 
         if (imagen && !isValidImagePath(imagen)) return res.status(400).json({ message: 'Imagen inválida. Debe ser URL o ruta local.' });
 

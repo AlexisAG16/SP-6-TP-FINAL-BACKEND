@@ -13,11 +13,7 @@ const generateToken = (id) => {
 export const register = async ({ nombre, email, password, adminCode }) => {
     email = email?.toLowerCase().trim();
     nombre = nombre?.trim();
-
-    const userExists = await authRepository.findUserByEmail(email);
-    if (userExists) {
-        throw new Error('El usuario ya existe con ese email.');
-    }
+    // La validación de unicidad y formato se realiza en el middleware
     
     let newUser;
     try {

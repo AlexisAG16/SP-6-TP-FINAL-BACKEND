@@ -52,9 +52,7 @@ export const findById = async (id) => {
         try {
             const obraDoc = await Obra.findById(p.obraID).lean();
             if (obraDoc) p.obra = obraDoc;
-        } catch (err) {
-            // ignore
-        }
+        } catch (err) {}
     }
     return p;
 };

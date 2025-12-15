@@ -1,5 +1,3 @@
-// src/services/obra.service.mjs
-
 import * as ObraRepository from '../repository/obra.repository.mjs';
 
 export const findAllObras = async () => {
@@ -7,7 +5,6 @@ export const findAllObras = async () => {
 };
 
 export const createObra = async (data) => {
-    // La validación de unicidad y formato se realiza en el middleware
     return ObraRepository.createObra({ ...data, titulo: data.titulo?.trim() });
 };
 

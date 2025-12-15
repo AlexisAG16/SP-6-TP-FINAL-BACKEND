@@ -13,7 +13,6 @@ const isValidImagePath = (v) => {
     if (!v) return false;
     const val = String(v).trim();
     const isUrl = /^https?:\/\//i.test(val);
-    // Aceptar: URLs, rutas con "images", rutas con "public", rutas que empiezan con /, ./, ../
     const isLocalPath = val.includes('images') || val.includes('public') || val.startsWith('/') || val.startsWith('./') || val.startsWith('../');
     return isUrl || isLocalPath;
 };
@@ -22,11 +21,10 @@ export const validateCreatePersonaje = async (req, res, next) => {
     try {
         let { nombre, tipo, obra, clasificacion, imagen, poderes, descripcion } = req.body;
 
-        // Sanitizar campos de texto para evitar XSS
         nombre = sanitizeHtml(String(nombre || '').trim(), { allowedTags: [], allowedAttributes: {} });
         tipo = sanitizeHtml(String(tipo || '').trim(), { allowedTags: [], allowedAttributes: {} });
         descripcion = sanitizeHtml(String(descripcion || '').trim(), { allowedTags: [], allowedAttributes: {} });
-        // poderes puede ser array o string; si es string, limpiarlo
+
         if (typeof poderes === 'string') {
             poderes = sanitizeHtml(poderes, { allowedTags: [], allowedAttributes: {} });
         }
@@ -36,7 +34,7 @@ export const validateCreatePersonaje = async (req, res, next) => {
         req.body.poderes = poderes;
 
         if (!isNonEmptyString(nombre)) return res.status(400).json({ message: 'El nombre del personaje es obligatorio.' });
-        // Validar unicidad case-insensitive
+
         const exists = await findPersonajes({ nombre });
         if (exists.personajes.find(p => p.nombre.toLowerCase() === nombre.toLowerCase())) {
             return res.status(409).json({ message: 'Ya existe un personaje con ese nombre.' });
@@ -70,7 +68,6 @@ export const validateUpdatePersonaje = (req, res, next) => {
     try {
         let { nombre, tipo, obra, clasificacion, imagen, poderes, descripcion } = req.body;
 
-        // Sanitizar si existen para evitar XSS
         if (nombre !== undefined) {
             nombre = sanitizeHtml(String(nombre || '').trim(), { allowedTags: [], allowedAttributes: {} });
             req.body.nombre = nombre;

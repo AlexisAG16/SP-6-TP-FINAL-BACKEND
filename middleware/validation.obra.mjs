@@ -1,5 +1,5 @@
-// Validation middleware para obras
 const isNonEmptyString = (v) => typeof v === 'string' && v.trim().length > 0;
+
 const isValidYear = (y) => {
     if (y === undefined || y === null || y === '') return false;
     const n = Number(y);
@@ -14,7 +14,6 @@ const isValidImagePath = (v) => {
     if (!v) return false;
     const val = String(v).trim();
     const isUrl = /^https?:\/\//i.test(val);
-    // Aceptar: URLs, rutas con "images", rutas con "public", rutas que empiezan con /, ./, ../
     const isLocalPath = val.includes('images') || val.includes('public') || val.startsWith('/') || val.startsWith('./') || val.startsWith('../');
     return isUrl || isLocalPath;
 };
@@ -23,7 +22,6 @@ export const validateCreateObra = async (req, res, next) => {
     try {
         let { titulo, tipo_obra, anio_publicacion, genero, sinopsis, imagen } = req.body;
 
-        // Sanitizar
         titulo = sanitizeHtml(String(titulo || '').trim(), { allowedTags: [], allowedAttributes: {} });
         tipo_obra = sanitizeHtml(String(tipo_obra || '').trim(), { allowedTags: [], allowedAttributes: {} });
         genero = sanitizeHtml(String(genero || '').trim(), { allowedTags: [], allowedAttributes: {} });
@@ -34,8 +32,8 @@ export const validateCreateObra = async (req, res, next) => {
         req.body.sinopsis = sinopsis;
 
         if (!isNonEmptyString(titulo)) return res.status(400).json({ message: 'El título es obligatorio.' });
-        // Validar unicidad case-insensitive
         const obras = await findAllObras();
+
         if (obras.find(o => o.titulo.toLowerCase() === titulo.toLowerCase())) {
             return res.status(409).json({ message: 'Ya existe una obra con ese título.' });
         }
@@ -58,8 +56,6 @@ export const validateUpdateObra = (req, res, next) => {
     try {
         let { titulo, tipo_obra, anio_publicacion, genero, sinopsis, imagen } = req.body;
 
-        // DEBUG: Log del payload entrante para ayudar a reproducir errores específicos
-        // Puedes eliminar estos logs una vez que confirmemos la causa.
         console.debug('validateUpdateObra - payload raw:', {
             titulo, tipo_obra, anio_publicacion, genero, sinopsis, imagen
         });

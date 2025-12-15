@@ -1,7 +1,6 @@
 import jwt from 'jsonwebtoken';
 import User from '../models/user.model.mjs'; 
 
-// Middleware para verificar el Token JWT
 const protect = async (req, res, next) => {
     let token;
 
@@ -28,12 +27,10 @@ const protect = async (req, res, next) => {
     }
 };
 
-// Middleware para verificar el Rol de Administrador
 const admin = (req, res, next) => {
     if (req.user && req.user.rol === 'admin') {
         next();
     } else {
-        // 403 Forbidden
         res.status(403).json({ 
             message: 'Acceso denegado. Se requiere rol de administrador.' 
         });

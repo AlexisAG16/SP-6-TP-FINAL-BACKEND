@@ -11,11 +11,9 @@ import { validateCreatePersonaje, validateUpdatePersonaje } from '../middleware/
 
 const router = express.Router();
 
-// Rutas Públicas (Lista y Detalle) - Manejan Filtros y Paginación
 router.get('/', getPersonajes);
 router.get('/:id', getPersonajeById);
 
-// Rutas Protegidas (Requieren JWT y rol 'admin')
 router.post('/', protect, admin, validateCreatePersonaje, createPersonaje);
 router.put('/:id', protect, admin, validateUpdatePersonaje, updatePersonaje);
 router.delete('/:id', protect, admin, deletePersonaje);

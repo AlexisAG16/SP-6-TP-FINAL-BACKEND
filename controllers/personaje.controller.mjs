@@ -1,12 +1,10 @@
 import * as personajeService from '../services/personaje.service.mjs';
 import mongoose from 'mongoose';
 
-// GET /api/personajes?nombre=x&tipo=y&page=z
 export const getPersonajes = async (req, res) => {
     try {
         const results = await personajeService.getPersonajesList(req.query);
         
-        // Devolvemos la respuesta con el formato esperado por tu frontend: { personajes: [], meta: {} }
         res.status(200).json(results);
     } catch (error) {
         console.error('Error en getPersonajes:', error.message);
@@ -14,13 +12,11 @@ export const getPersonajes = async (req, res) => {
     }
 };
 
-// POST /api/personajes (Protegida por Admin)
 export const createPersonaje = async (req, res) => {
     try {
         const nuevoPersonaje = await personajeService.createNewPersonaje(req.body);
         res.status(201).json(nuevoPersonaje);
     } catch (error) {
-        // 11000 es el código de error de Mongoose para índice duplicado (nombre)
         if (error.code === 11000) { 
             return res.status(400).json({ message: 'El personaje ya existe (nombre duplicado).' });
         }
@@ -28,7 +24,6 @@ export const createPersonaje = async (req, res) => {
     }
 };
 
-// GET /api/personajes/:id
 export const getPersonajeById = async (req, res) => {
     try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -46,7 +41,6 @@ export const getPersonajeById = async (req, res) => {
     }
 };
 
-// PUT /api/personajes/:id (Protegida por Admin)
 export const updatePersonaje = async (req, res) => {
      try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -64,7 +58,6 @@ export const updatePersonaje = async (req, res) => {
     }
 };
 
-// DELETE /api/personajes/:id (Protegida por Admin)
 export const deletePersonaje = async (req, res) => {
      try {
         if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
@@ -76,7 +69,6 @@ export const deletePersonaje = async (req, res) => {
         if (!deletedChar) {
             return res.status(404).json({ message: 'Personaje no encontrado.' });
         }
-        // 204 No Content es estándar para DELETE exitoso
         res.status(204).send(); 
     } catch (error) {
         res.status(500).json({ message: 'Error al eliminar el personaje.' });

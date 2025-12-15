@@ -10,24 +10,21 @@ dotenv.config();
 connectDB(); 
 
 const corsOptions = {
-    // Aquí especificamos exactamente el origen de tu frontend
     origin: process.env.CLIENT_URL, 
-    methods: "GET,HEAD,PUT,PATCH,POST,DELETE", // Métodos permitidos
-    credentials: true, // Permite cookies y headers de autorización
+    methods: "GET,HEAD,PUT,PATCH,POST,DELETE",
+    credentials: true,
     optionsSuccessStatus: 204
 };
 
 const app = express();
 
-// Middlewares
 app.use(cors(corsOptions)); 
 app.use(express.json()); 
 
-app.use('/api/auth', authRoutes);         // Maneja POST /api/auth/login, etc.
-app.use('/api/personajes', personajeRoutes); // Maneja GET /api/personajes, etc.
-app.use('/api/obras', obraRoutes);         // Maneja GET /api/obras
+app.use('/api/auth', authRoutes);
+app.use('/api/personajes', personajeRoutes);
+app.use('/api/obras', obraRoutes); 
 
-// Ruta de prueba
 app.get('/', (req, res) => {
     res.send('API de Personajes Fantásticos funcionando...');
 });

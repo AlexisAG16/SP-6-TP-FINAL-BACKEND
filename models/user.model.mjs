@@ -12,14 +12,12 @@ const userSchema = new mongoose.Schema({
     collection: 'usuarios'
 });
 
-// Middleware para hashear la contraseña
 userSchema.pre('save', async function () {
     if (!this.isModified('password')) return;
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);
 });
 
-// Método para comparar la contraseña
 userSchema.methods.matchPassword = async function (enteredPassword) {
     return await bcrypt.compare(enteredPassword, this.password);
 };

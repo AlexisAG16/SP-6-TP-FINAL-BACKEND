@@ -12,7 +12,6 @@ export const validateRegister = async (req, res, next) => {
         
         const sanitizedNombre = sanitizeHtml(String(nombre).trim(), { allowedTags: [], allowedAttributes: {} });
         
-        // Validar que después de sanitizar siga siendo no-vacío
         if (!isNonEmptyString(sanitizedNombre)) {
             return res.status(400).json({ message: 'El nombre contiene solo caracteres inválidos.' });
         }
@@ -27,15 +26,13 @@ export const validateRegister = async (req, res, next) => {
             return res.status(400).json({ message: 'La contraseña debe tener al menos 6 caracteres.' });
         }
 
-        // Si quieren crear admin, se evaluará el adminCode en service; aquí sólo comprobamos el tipo
         if (adminCode !== undefined && adminCode !== null && String(adminCode).length === 0) {
             return res.status(400).json({ message: 'Código admin inválido.' });
         }
 
-        // Comprobar si el email ya está en uso — esto evita intentar crear y fallar por unique index
         const exists = await authRepo.findUserByEmail(String(email).toLowerCase().trim());
         if (exists) return res.status(409).json({ message: 'El email ya está registrado.' });
-        // Validar unicidad case-insensitive
+        
         if (authRepo.getAllUsers) {
             const allUsers = await authRepo.getAllUsers();
             if (allUsers.find(u => u.email.toLowerCase() === String(email).toLowerCase().trim())) {

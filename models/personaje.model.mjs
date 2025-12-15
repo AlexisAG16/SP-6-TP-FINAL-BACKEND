@@ -8,7 +8,7 @@ const personajeSchema = new mongoose.Schema({
     tipo: 
     { 
         type: String, required: true, trim: true, enum: ['Vampiro', 'Bruja', 'Mago', 'Licántropo', 'Otro']
-    }, // Filtro principal
+    },
     obra: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Obra',

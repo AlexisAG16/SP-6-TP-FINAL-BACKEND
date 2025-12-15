@@ -1,6 +1,5 @@
 import { cargarObrasDesdeMockApi } from '../utilities/mockapi.loader.js';
 
-// POST /api/obras/cargar-mockapi (Carga inicial desde MockAPI)
 export const cargarObrasMockApi = async (req, res) => {
     try {
         const result = await cargarObrasDesdeMockApi();
@@ -15,7 +14,6 @@ export const cargarObrasMockApi = async (req, res) => {
 };
 import * as ObraService from '../services/obra.service.mjs';
 
-// GET /api/obras (Lista para SELECT - Público)
 export const getAllObras = async (req, res) => {
     try {
         const obras = await ObraService.findAllObras();
@@ -26,7 +24,6 @@ export const getAllObras = async (req, res) => {
     }
 };
 
-// GET /api/obras/:id (Detalle de una Obra - Protegido/Admin)
 export const getObraById = async (req, res) => {
     try {
         const obra = await ObraService.findObraById(req.params.id);
@@ -41,7 +38,6 @@ export const getObraById = async (req, res) => {
 };
 
 
-// POST /api/obras (Crear Obra - Protegido/Admin)
 export const createObra = async (req, res) => {
     try {
         const newObra = await ObraService.createObra(req.body);
@@ -50,7 +46,7 @@ export const createObra = async (req, res) => {
         if (error.code === 11000) {
             return res.status(409).json({ message: 'El título de la obra ya existe.' });
         }
-        // Mongoose validation errors -> 400 Bad Request
+
         if (error.name === 'ValidationError') {
             console.error('ValidationError en createObra:', error.message);
             return res.status(400).json({ message: error.message, details: error.errors });
@@ -60,7 +56,6 @@ export const createObra = async (req, res) => {
     }
 };
 
-// PUT /api/obras/:id (Actualizar Obra - Protegido/Admin)
 export const updateObra = async (req, res) => {
     try {
         const updatedObra = await ObraService.updateObra(req.params.id, req.body);
@@ -81,7 +76,6 @@ export const updateObra = async (req, res) => {
     }
 };
 
-// DELETE /api/obras/:id (Eliminar Obra - Protegido/Admin)
 export const deleteObra = async (req, res) => {
     try {
         const removedObra = await ObraService.removeObra(req.params.id);

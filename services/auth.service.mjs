@@ -1,9 +1,6 @@
-// services/auth.service.mjs
-
 import jwt from 'jsonwebtoken';
 import * as authRepository from '../repository/auth.repository.mjs';
 
-// Genera el JWT
 const generateToken = (id) => {
     return jwt.sign({ id }, process.env.JWT_SECRET, {
         expiresIn: process.env.JWT_EXPIRES_IN,
@@ -13,7 +10,6 @@ const generateToken = (id) => {
 export const register = async ({ nombre, email, password, adminCode }) => {
     email = email?.toLowerCase().trim();
     nombre = nombre?.trim();
-    // La validación de unicidad y formato se realiza en el middleware
     
     let newUser;
     try {
@@ -41,7 +37,6 @@ export const register = async ({ nombre, email, password, adminCode }) => {
         throw err;
     }
     
-    // 3. Generar token
     const token = generateToken(newUser._id);
 
     const userResponse = { 
@@ -54,15 +49,11 @@ export const register = async ({ nombre, email, password, adminCode }) => {
 };
 
 export const login = async ({ email, password }) => {
-    // 1. Buscar usuario
     const user = await authRepository.findUserByEmail(email);
 
-    // 2. Validar credenciales
     if (user && (await user.matchPassword(password))) {
-        // 3. Generar token
         const token = generateToken(user._id);
 
-        // 4. Devolver data
         const userResponse = { 
             id: user._id, 
             nombre: user.nombre, 
